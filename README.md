@@ -2,39 +2,60 @@
 
 [![npm version](https://img.shields.io/npm/v/json-api-builder-templates-app)](https://www.npmjs.com/package/json-api-builder-templates-app) [![docs](https://img.shields.io/badge/docs-GitHub%20Pages-0f766e)](https://keshavsoft.github.io/json-api-builder-templates-app/)
 
-Place app-layer template files (`routes.js`, CRUD handlers, `handlers/`, `dataStore/`, `end-points.js`) directly inside `process.cwd()`, powered by ESTree AST templates from [`json-api-builder-input`](https://github.com/keshavsoft/json-api-builder-input) and [`estree-printer`](https://www.npmjs.com/package/estree-printer). Zero hardcoded templates.
+Place **`app`-layer template files** (`routes.js`, `create.js`, `read.js`, `update.js`, `delete.js`, `handlers/*`, `dataStore/*`) right into `process.cwd()` — all at once, by group, or **one single file at a time**.
 
 ## Quick Start (`npx`)
 
 ```bash
 cd my-hono-api
-npx json-api-builder-templates-app status
-npx json-api-builder-templates-app crud
+
+npx json-api-builder-templates-app                 # place all templates (11 files)
+npx json-api-builder-templates-app crud            # place create.js, read.js, update.js, delete.js
+npx json-api-builder-templates-app read            # place ONLY read.js
+npx json-api-builder-templates-app crud read       # place ONLY read.js
+npx json-api-builder-templates-app dataStore readAll
 ```
 
-Or place all available app-layer template groups at once:
+Add `--force` to overwrite existing files or `--json` for machine-readable output.
 
-```bash
-npx json-api-builder-templates-app
+## The Story (3 Clean Stages)
+
+Every template is discovered dynamically from [`json-api-builder-input`](https://github.com/keshavsoft/json-api-builder-input) — **zero hardcoded lists** — and printed to crisp JavaScript with [`estree-printer`](https://github.com/keshavsoft/estree-printer):
+
+1. **`discoverTemplates`** — walks `input.templates` and filters by `all`, `<group>`, `<item>`, or `<group>/<item>`.
+2. **`renderTemplates`** — prints each matched ESTree `Program` AST to JavaScript in memory.
+3. **`writeTemplates`** — writes the rendered files once to `cwd` (safely skipping existing files unless `--force` is passed).
+
+## Programmatic Usage
+
+```js
+import { placeAppTemplates } from "json-api-builder-templates-app";
+
+const result = placeAppTemplates({
+    cwd: process.cwd(),
+    target: "read", // "all" | "crud" | "read" | "crud/read" | "dataStore/readAll"
+    force: false
+});
+
+console.log(result.created, result.skipped);
 ```
 
-Individual groups:
+## Structure
 
-```bash
-npx json-api-builder-templates-app routes
-npx json-api-builder-templates-app crud
-npx json-api-builder-templates-app handlers
-npx json-api-builder-templates-app dataStore
-npx json-api-builder-templates-app endpoints
+```text
+json-api-builder-templates-app/
+├── bin/cli.js                  # npx CLI entry
+├── src/
+│   ├── index.js                # Root barrel exporting ./v2/
+│   ├── v1/                     # Previous version preserved
+│   └── v2/
+│       ├── index.js            # Pure 3-stage orchestrator
+│       ├── discoverTemplates/  # Stage 1: input.templates lookup & filter
+│       ├── renderTemplates/    # Stage 2: AST -> JS via estree-printer
+│       └── writeTemplates/     # Stage 3: Safe disk writer
+└── docs/index.html             # GitHub Pages docs
 ```
 
-Flags: `--force` (overwrite existing files), `--json` (print raw JSON).
+---
 
-## Ecosystem
-
-- [`json-api-builder-input`](https://github.com/keshavsoft/json-api-builder-input) — Versioned JSON configs, starter files, and ESTree templates
-- [`json-api-builder-init`](https://github.com/keshavsoft/json-api-builder-init) — Initialize starter files & folders in `process.cwd()`
-- [`json-api-builder-templates-app`](https://github.com/keshavsoft/json-api-builder-templates-app) — Place app-layer templates beside `app.js`
-- [`json-api-builder-hook-app`](https://github.com/keshavsoft/json-api-builder-hook-app) — Discover and wire hookable files into `app.js`
-- [`json-api-builder-http`](https://github.com/keshavsoft/json-api-builder-http) — HTTP server & studio UI
-# json-api-builder-templates-app
+Next step in the workflow: wire the placed files into `app.js` with [`json-api-builder-hook-app`](https://www.npmjs.com/package/json-api-builder-hook-app), or launch the full browser studio with [`json-api-builder-http`](https://www.npmjs.com/package/json-api-builder-http).

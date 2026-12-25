@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>json-api-builder-templates-app</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font: 16px/1.65 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #0f172a; background: #f8fafc; }
+        header { padding: 14px 24px; background: #fff; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .brand { font-weight: 700; color: #1d4ed8; text-decoration: none; }
+        nav { display: flex; gap: 16px; font-size: 14px; flex-wrap: wrap; }
+        a { color: #1d4ed8; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        main { max-width: 860px; margin: 40px auto; padding: 0 24px 64px; }
+        h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.02em; }
+        h2 { margin: 32px 0 10px; font-size: 20px; }
+        p { color: #475569; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 16px 20px; border-radius: 10px; overflow-x: auto; font-size: 13.5px; }
+        code { background: #eef2f6; padding: 2px 6px; border-radius: 5px; font-size: 0.9em; }
+        pre code { background: transparent; padding: 0; color: inherit; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+        .card { display: block; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; background: #fff; color: #0f172a; }
+        a.card:hover { border-color: #1d4ed8; background: #eff6ff; text-decoration: none; }
+        .card h3 { margin: 0 0 6px; font-size: 16px; color: #1d4ed8; }
+        .card p { margin: 0; font-size: 13.5px; }
+        footer { max-width: 860px; margin: 0 auto; padding: 18px 24px 40px; border-top: 1px solid #e2e8f0; display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: #64748b; }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="brand" href="./index.html">json-api-builder-templates-app</a>
+        <nav>
+            <a href="https://www.npmjs.com/package/json-api-builder-templates-app" target="_blank" rel="noopener noreferrer">npm</a>
+            <a href="https://github.com/keshavsoft/json-api-builder-templates-app" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://keshavsoft.github.io/json-api-builder-hook-app/" target="_blank" rel="noopener noreferrer">hook-app</a>
+            <a href="https://keshavsoft.github.io/json-api-builder-http/" target="_blank" rel="noopener noreferrer">Studio (http)</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Place app-layer templates, cleanly.</h1>
+        <p>Powered by <code>json-api-builder-input</code> and <code>estree-printer</code> — zero hardcoded file lists. Place all templates, a single group, or just one file directly in <code>process.cwd()</code>.</p>
+
+        <pre><code>npx json-api-builder-templates-app           # all templates
+npx json-api-builder-templates-app crud      # create, read, update, delete
+npx json-api-builder-templates-app read      # ONLY read.js
+npx json-api-builder-templates-app crud read # ONLY read.js</code></pre>
+
+        <h2>The 3-Stage Architecture (v2)</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>1. discoverTemplates</h3>
+                <p>Walks <code>input.templates</code> and filters by <code>all</code>, group, or single item name.</p>
+            </div>
+            <div class="card">
+                <h3>2. renderTemplates</h3>
+                <p>Prints each matched ESTree <code>Program</code> AST to clean JS using <code>estree-printer</code>.</p>
+            </div>
+            <div class="card">
+                <h3>3. writeTemplates</h3>
+                <p>Writes files once to <code>cwd</code>, safely skipping existing files unless <code>--force</code> is set.</p>
+            </div>
+        </div>
+
+        <h2>Ecosystem</h2>
+        <div class="grid">
+            <a class="card" href="https://github.com/keshavsoft/json-api-builder-input" target="_blank" rel="noopener noreferrer">
+                <h3>json-api-builder-input</h3>
+                <p>Single Source of Truth for templates, snippets, mappings, and rules.</p>
+            </a>
+            <a class="card" href="https://keshavsoft.github.io/json-api-builder-hook-app/" target="_blank" rel="noopener noreferrer">
+                <h3>json-api-builder-hook-app →</h3>
+                <p>Next step: automatically wire placed files into <code>app.js</code>.</p>
+            </a>
+            <a class="card" href="https://keshavsoft.github.io/json-api-builder-http/" target="_blank" rel="noopener noreferrer">
+                <h3>json-api-builder-http →</h3>
+                <p>Full browser studio with CodeMirror 6 and live SSE terminal.</p>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <a href="https://www.npmjs.com/package/json-api-builder-templates-app" target="_blank" rel="noopener noreferrer">npm</a>
+        <a href="https://github.com/keshavsoft/json-api-builder-templates-app" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/keshavsoft/estree-printer" target="_blank" rel="noopener noreferrer">estree-printer</a>
+    </footer>
+</body>
+
+</html>
