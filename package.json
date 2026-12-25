@@ -1,6 +1,6 @@
 {
   "name": "json-api-builder-templates-app",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Place app-layer template files (routes, crud, handlers, dataStore, endpoints) in process.cwd() from json-api-builder-input.",
   "type": "module",
   "bin": {

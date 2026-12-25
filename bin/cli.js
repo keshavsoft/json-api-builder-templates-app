@@ -28,6 +28,7 @@ if (asJson) {
     for (const f of result.created) console.log(`created  ${f}`);
     for (const f of result.skipped) console.log(`skipped  ${f}`);
     console.log(`Done! Created ${result.created.length}, skipped ${result.skipped.length}.`);
+    console.log("Next: npx json-api-builder-hook-app");
 }
 
 process.exit(result.ok ? 0 : 1);
