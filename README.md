@@ -1,6 +1,6 @@
 # json-api-builder-templates-app
 
-[![npm version](https://img.shields.io/npm/v/json-api-builder-templates-app)](https://www.npmjs.com/package/json-api-builder-templates-app) [![docs](https://img.shields.io/badge/docs-GitHub%20Pages-0f766e)](https://keshavsoft.github.io/json-api-builder-templates-app/)
+[![npm version](https://badge.fury.io/js/json-api-builder-templates-app.svg)](https://www.npmjs.com/package/json-api-builder-templates-app) [![docs](https://img.shields.io/badge/docs-GitHub%20Pages-0f766e)](https://keshavsoft.github.io/json-api-builder-templates-app/)
 
 Place **`app`-layer template files** (`routes.js`, `create.js`, `read.js`, `update.js`, `delete.js`, `handlers/*`, `dataStore/*`) right into `process.cwd()` — all at once, by group, or **one single file at a time**.
 
